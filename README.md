@@ -1,20 +1,46 @@
-# React + Vite
+1. Requisitos previos en el sistema
+Node.js (versión LTS recomendada) y npm.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Android Studio (con Android SDK y emulador o dispositivo físico con depuración USB) si vas a compilar/probar el APK con Capacitor.
 
-Currently, two official plugins are available:
+Visual Studio Code con extensiones útiles: ES7+ React/Redux/React-Native snippets, Tailwind CSS IntelliSense (si usas Tailwind) y Capacitor / Prettier.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2. Crear el proyecto y configurar Capacitor
 
-## React Compiler
+3. Reglas en Firebase Realtime Database (para que funcione sin bloqueos)En la consola de Firebase $\rightarrow$ Realtime Database $\rightarrow$ Reglas, asegúrate de tener lectura/escritura habilitada durante tus pruebas:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Estructura de archivos en src/
+Organiza tu carpeta src/ de forma limpia:
+src/
+├── App.jsx
+├── main.jsx
+└── index.css
 
-## Expanding the Oxlint configuration
+5. Código completo en src/App.jsx
+Este código lee en tiempo real /estacion/sensores (temperatura, humedad, luz, uptime_ms) y /estacion/control (alerta_manual, silenciar_buzzer, mensaje_oled) mediante la REST API de Firebase Realtime Database (sin necesidad de SDK pesado adicional), y permite:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# estacion-meteorologica
-# estacion-meteorologica
-# estacion-meteorologica
-# estacion-meteorologica
+Ver Temperatura (°C), Humedad (%) y Luz (%).
+
+Activar/desactivar Alerta manual (alerta_manual).
+
+Alternar Silenciar buzzer (silenciar_buzzer).
+
+Enviar o limpiar el Mensaje OLED (mensaje_oled).
+
+6. Comandos para probar en navegador y compilar para Android
+
+En navegador (desarrollo):
+
+Bash
+npm run dev
+
+Compilar web y sincronizar con Capacitor Android:
+
+Bash
+npm run build
+npx cap sync android
+
+Abrir en Android Studio para generar APK o correr en dispositivo:
+
+Bash
+npx cap open android
