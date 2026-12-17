@@ -46,7 +46,7 @@ Bash
 npx cap open android
 
 
-"codigo arduino 
+#codigo arduino 
 
 #include <WiFi.h>
 #include <HTTPClient.h>
@@ -392,4 +392,4 @@ void loop() {
     const char* etiquetaEstado = (estadoAlertaManual || tempCritica) ? "ALERTA" : "OK";
     actualizarOLED(datos.temperature, datos.humidity, luzPct, etiquetaEstado);
   }
-}"
+}#
