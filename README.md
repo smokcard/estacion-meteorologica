@@ -47,8 +47,8 @@ npx cap open android
 
 
 codigo arduino 
-
-´´#include <WiFi.h>
+'''cpp
+#include <WiFi.h>
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>
 #include <Wire.h>
@@ -393,4 +393,4 @@ void loop() {
     actualizarOLED(datos.temperature, datos.humidity, luzPct, etiquetaEstado);
   }
 }
-´´
+'''
